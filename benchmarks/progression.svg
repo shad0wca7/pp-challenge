@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 496" width="920" height="496" role="img" aria-labelledby="title desc">
+<title id="title">Full-stack progress on the A310</title><desc id="desc">Input tokens/s. Original: 1,177.78; Window tiling: 1,412.00; Shared masks: 1,514.08; Pepperpot 1: 1,689.69; Pepperpot 2: 1,805.90</desc>
+<rect width="920" height="496" rx="20" fill="#0c242e"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+<text x="32" y="42" font-size="18" fill="#b0cdcf" font-weight="650" text-anchor="start">INTEL ARC A310   /   4 GB   /   d1-2B Q8_0</text>
+<text x="888" y="42" font-size="19" fill="#8cf7c7" font-weight="650" text-anchor="end">shad0wca7 / pp challenge</text>
+<text x="32" y="113" font-size="56" fill="#8cf7c7" font-weight="750" text-anchor="start">+53.3%</text>
+<text x="33" y="147" font-size="23" fill="#f2fcfa" font-weight="600" text-anchor="start">Input tokens/s</text>
+<text x="380" y="113" font-size="56" fill="#97dcff" font-weight="750" text-anchor="start">−34.8%</text>
+<text x="381" y="147" font-size="23" fill="#f2fcfa" font-weight="600" text-anchor="start">Mean latency</text>
+<text x="662" y="113" font-size="56" fill="#ffbc98" font-weight="750" text-anchor="start">−36.5%</text>
+<text x="663" y="147" font-size="23" fill="#f2fcfa" font-weight="600" text-anchor="start">p95 latency</text>
+<path d="M94 374.0 H872" fill="none" stroke="#38565f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="78" y="381.0" font-size="18" fill="#b0cdcf" font-weight="500" text-anchor="end">1,000</text>
+<path d="M94 334.0 H872" fill="none" stroke="#38565f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="78" y="341.0" font-size="18" fill="#b0cdcf" font-weight="500" text-anchor="end">1,200</text>
+<path d="M94 294.0 H872" fill="none" stroke="#38565f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="78" y="301.0" font-size="18" fill="#b0cdcf" font-weight="500" text-anchor="end">1,400</text>
+<path d="M94 254.0 H872" fill="none" stroke="#38565f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="78" y="261.0" font-size="18" fill="#b0cdcf" font-weight="500" text-anchor="end">1,600</text>
+<path d="M94 214.0 H872" fill="none" stroke="#38565f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="78" y="221.0" font-size="18" fill="#b0cdcf" font-weight="500" text-anchor="end">1,800</text>
+<path d="M118 338.4 L293 291.6" fill="none" stroke="#8cf7c7" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 8"/>
+<path d="M293 291.6 L468 271.2" fill="none" stroke="#8cf7c7" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 8"/>
+<path d="M468 271.2 L643 236.1" fill="none" stroke="#8cf7c7" stroke-width="5" stroke-linecap="round"/>
+<path d="M643 236.1 L818 212.8" fill="none" stroke="#8cf7c7" stroke-width="5" stroke-linecap="round"/>
+<circle cx="118" cy="338.4" r="8" stroke="#8cf7c7" stroke-width="4" fill="#0c242e"/>
+<text x="118" y="315.4" font-size="27" fill="#f2fcfa" font-weight="700" text-anchor="middle">1,178</text>
+<text x="118" y="408" font-size="21" fill="#f2fcfa" font-weight="600" text-anchor="middle">Original</text>
+<circle cx="293" cy="291.6" r="8" stroke="#8cf7c7" stroke-width="4" fill="#0c242e"/>
+<text x="293" y="268.6" font-size="27" fill="#f2fcfa" font-weight="700" text-anchor="middle">1,412</text>
+<text x="293" y="408" font-size="21" fill="#f2fcfa" font-weight="600" text-anchor="middle">Window tiling</text>
+<circle cx="468" cy="271.2" r="8" stroke="#8cf7c7" stroke-width="4" fill="#0c242e"/>
+<text x="468" y="248.2" font-size="27" fill="#f2fcfa" font-weight="700" text-anchor="middle">1,514</text>
+<text x="468" y="408" font-size="21" fill="#f2fcfa" font-weight="600" text-anchor="middle">Shared masks</text>
+<circle cx="643" cy="236.1" r="8" stroke="#8cf7c7" stroke-width="4" fill="#0c242e"/>
+<text x="643" y="213.1" font-size="27" fill="#f2fcfa" font-weight="700" text-anchor="middle">1,690</text>
+<text x="643" y="408" font-size="21" fill="#f2fcfa" font-weight="600" text-anchor="middle">Pepperpot 1</text>
+<circle cx="818" cy="212.8" r="22" fill="#8cf7c7" opacity=".15"/>
+<circle cx="818" cy="212.8" r="8" stroke="#8cf7c7" stroke-width="4" fill="#8cf7c7"/>
+<text x="818" y="189.8" font-size="27" fill="#8cf7c7" font-weight="700" text-anchor="middle">1,806</text>
+<text x="818" y="408" font-size="21" fill="#8cf7c7" font-weight="600" text-anchor="middle">Pepperpot 2</text>
+<path d="M32 433 H888" fill="none" stroke="#38565f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="32" y="468" font-size="20" fill="#b0cdcf" font-weight="500" text-anchor="start">25 requests  ·  92,062 input tokens</text>
+<path d="M490 461 H542" fill="none" stroke="#8cf7c7" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+<text x="560" y="468" font-size="20" fill="#b0cdcf" font-weight="500" text-anchor="start">Tiling includes a lab result</text>
+</g>
+</svg>

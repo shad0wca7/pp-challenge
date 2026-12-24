@@ -1,45 +1,65 @@
-# pp challenge · Pepperpot 2 on Intel Arc A310
+# pp challenge: small-model inference on Intel Arc A310
 
-Can a 4 GB Arc A310 read more input tokens per second without making the
-slowest decisions worse or changing the answers? This is the SYCL fast path
-for LiquidAI d1-2B Q8_0, a decision model, not a text generator.
+On a **4 GB Intel Arc A310**, we took LiquidAI’s **d1-2B Q8_0** from
+**1,178 to 1,806 input tokens/s**. The same 25 requests went from 3.13 to
+2.04 seconds on average. Each request asks five questions about a long input.
+The model returns decisions and scores, so we measure how fast it reads,
+not how fast it generates text.
 
-- `D1_PEPPERPOT=1` converts each shared input to FP16 once for the feed-forward
-  gate and up projections, and once for the attention Q/K/V/gate sequence.
-  It uses 2D oneDNN matrix products in the feed-forward block and converts
-  the SwiGLU result directly to the next product’s input format.
-- Adding `D1_PEPPERPOT_SC=1` also uses a 2D product for the wide input to
-  each short convolution. The convolution itself is unchanged.
+[Build Pepperpot](#build-on-linux) · [Benchmark notes](benchmarks/README.md) · [Data](benchmarks/results.csv) · [Cite this work](CITATION.cff)
 
-This patch targets [llama.cpp b13673](https://github.com/ggml-org/llama.cpp/tree/b13673)
-only. It does not include earlier attention-window tiling or mask changes.
-No custom image, modified attention code, model weights or workload data are
-needed from us. End-to-end results from a combined build do not measure
-this patch alone.
+![Full stack on one Arc A310: 1,178, 1,412, 1,514, 1,690 and 1,806 input tokens/s. Throughput rose 53.3%, mean latency fell 34.8% and p95 fell 36.5%.](benchmarks/progression.svg)
 
-## What we measured
+**The full stack gained 53.3%. Pepperpot 2 added 6.88% over Pepperpot 1.**
+The full result includes earlier attention and mask changes. The
+[public patch](pepperpot.hpp) contains the SYCL and oneDNN changes from
+Pepperpots 1 and 2 for [llama.cpp b13673](https://github.com/ggml-org/llama.cpp/tree/b13673).
+We verified that the patch applies to clean upstream but have not timed it
+on its own.
 
-On one 4 GB A310 we ran the same 25 decision requests (92,062 input
-tokens per run; 9 short and 16 long). One timed pass per build after
-warm-up, not an interleaved comparison. These are decision request times,
-not output generation, a standard leaderboard or a claim about another GPU.
+## What changed on the A310
 
-| Combined build | Input tokens/s | Mean | p95 |
+**First, stop doing attention work the model will discard.** Five layers
+only need a local window. We processed queries in tiles of 256 and let
+the layers share a mask instead of moving it repeatedly. That left an
+unexpectedly good target: in a device trace, feed-forward matrix products
+accounted for **1,041 of 1,367 ms** of matrix multiplication per request.
+
+**Pepperpot 1: convert once, use twice.** The feed-forward gate and up
+projections read the same input. We [convert it to FP16 once](pepperpot.hpp#L111-L184)
+and pass it to two 2D oneDNN products. We write the SwiGLU result directly
+in the format the next product needs. In attention, [one conversion serves
+four projections](pepperpot.hpp#L186): query, key, value and gate.
+Nothing is cached between requests.
+
+**Pepperpot 2: change the matrix before the convolution.** In 13 layers,
+each token goes from 2,048 features to 6,144 just before a short convolution.
+We [run that wide projection as a 2D matrix product](pepperpot.hpp#L55-L109).
+The convolution still reads the same FP32 buffer. Its code did not change.
+
+| Combined build | Input tokens/s | Mean latency | p95 latency |
 |---|---:|---:|---:|
 | Pepperpot 1 | 1,689.69 | 2,179.39 ms | 3,413.54 ms |
-| Pepperpot 2 | 1,805.90 | 2,039.13 ms | 3,006.31 ms |
+| **Pepperpot 2** | **1,805.90** | **2,039.13 ms** | **3,006.31 ms** |
+| Change | **+6.88%** | **−6.44%** | **−11.93%** |
 
-Both builds used the same attention-window and mask optimisations. The
-change from 1 to 2 was the 2D short-convolution input projection. Throughput
-rose 6.88%; 24 of 25 requests were faster, including all 16 long inputs.
-All 125 answers and 325 scores matched on those cases. That is a parity
-check, not a general accuracy measurement. At this sample size the
-nearest-rank p95 is the 24th sorted request time.
+P2 was faster on **8 of 9 short** and **16 of 16 long** requests.
+All **125 answers and 325 scores** matched P1 exactly. That checks parity
+on this set, not general accuracy. We timed one warmed pass per build,
+in separate runs, with the same 92,062 input tokens.
 
-The original workload is not distributed. The source below is the
-Pepperpot 2 part of the combined build. The clean upstream patch has
-been checked for application, not separately benchmarked. The smoke
-example is for checking your setup, not reproducing the table.
+## Where the idea stopped working
+
+![Experiment tree: batching lost all 25 cases, mask templates and early input reuse hurt p95, and Pepperpot 3 lost to Pepperpot 2 on 19 of 25 cases.](benchmarks/branches.svg)
+
+If a wide matrix benefits from a 2D layout, what about a square one?
+**Pepperpot 3** tried three 2,048 × 2,048 projections together. Scores still
+matched, but throughput fell **1.93%** and p95 rose **174 ms**. We kept P2.
+The trial tells us the combination lost, not which of the three caused it.
+
+[See the timings, discarded experiments and measurement limits](benchmarks/README.md).
+To compare layouts on your own Arc, start with the build below and
+[change one switch at a time](#compare-on-your-card).
 
 ## Build on Linux
 
@@ -110,10 +130,34 @@ Look for `2D FFN active`, `projection reuse active` and
 `2D shortconv input active` in the server log. Each message reports first
 use, not a per-request count or a speedup.
 
-For a control, stop the server, run `unset D1_PEPPERPOT D1_PEPPERPOT_SC` and
-restart with the same arguments. Compare answers **and probabilities**.
-For speed, exclude warm-up, use the same short and long requests and report
-total input tokens divided by elapsed request time, mean latency and p95.
-A single smoke request is not a benchmark.
+## Compare on your card
 
-See [third-party notices](THIRD_PARTY_NOTICES.md) for upstream attribution.
+Restart the server between configurations. Keep the model, flags and
+workload fixed. Set the environment **before** each launch:
+
+| Path | `D1_PEPPERPOT` | `D1_PEPPERPOT_SC` |
+|---|---|---|
+| Upstream operations | unset | unset |
+| P1: shared inputs and 2D feed-forward | 1 | unset |
+| P2: also use 2D short-convolution inputs | 1 | 1 |
+
+To isolate P2’s change, compare the last two rows. Check the active-path
+messages, exclude warm-up and use the same short and long requests.
+Compare **answers and probabilities** as well as total input tokens per
+second, mean latency and p95. One smoke request is not a benchmark.
+
+Trying another Arc? [Share a comparison](https://github.com/shad0wca7/pp-challenge/issues)
+with the GPU, driver, oneAPI version, input lengths and timing method.
+Aggregate results are enough. Please leave private prompts and logs out.
+
+## Credit and license
+
+[shad0wca7](https://github.com/shad0wca7) develops **pp challenge** on
+top of [llama.cpp](https://github.com/ggml-org/llama.cpp) and
+[oneDNN](https://github.com/uxlfoundation/oneDNN), using
+[LiquidAI’s d1-2B](https://huggingface.co/LiquidAI/d1-2B-GGUF).
+If you use the code or figures, please [cite the project](CITATION.cff).
+
+The original Pepperpot code, documentation and figures are [MIT licensed](LICENSE).
+[Upstream notices](THIRD_PARTY_NOTICES.md) still apply. Model weights
+are not included and retain their own terms.

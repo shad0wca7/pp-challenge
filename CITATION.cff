@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Pepperpot or its benchmark figures, please cite the project and identify the build you used."
+title: "pp challenge: Small-model decision inference on Intel Arc A310"
+type: software
+authors:
+  - name: shad0wca7
+    website: "https://github.com/shad0wca7"
+repository-code: "https://github.com/shad0wca7/pp-challenge"
+version: "Pepperpot 2"
+license: MIT
+keywords:
+  - Intel Arc A310
+  - SYCL
+  - oneDNN
+  - llama.cpp
+  - d1-2B

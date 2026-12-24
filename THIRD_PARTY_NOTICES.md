@@ -14,7 +14,9 @@ also carries these notices, which the patch leaves in place:
 > SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
 The following is llama.cpp's top-level license. These notices apply to
-upstream material, not a separate license grant for the Pepperpot additions.
+upstream material. The original Pepperpot additions have their own
+[MIT license](LICENSE). LiquidAI's model weights are not distributed here
+and remain subject to their own terms.
 
 MIT License
 

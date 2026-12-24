@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 572" width="920" height="572" role="img" aria-labelledby="title desc">
+<title id="title">Which ideas survived?</title><desc id="desc">The solid line ends at Pepperpot 2. Dashed branches show trials that missed, including Pepperpot 3.</desc>
+<rect width="920" height="572" rx="20" fill="#0c242e"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+<text x="32" y="42" font-size="18" fill="#b0cdcf" font-weight="650" text-anchor="start">INTEL ARC A310   /   4 GB   /   d1-2B Q8_0</text>
+<text x="888" y="42" font-size="19" fill="#8cf7c7" font-weight="650" text-anchor="end">shad0wca7 / pp challenge</text>
+<path d="M32 63 H888" fill="none" stroke="#38565f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="34" y="103" font-size="19" fill="#8cf7c7" font-weight="700" text-anchor="start">KEPT</text>
+<text x="497" y="103" font-size="19" fill="#ffbc98" font-weight="700" text-anchor="start">REWORKED OR REJECTED</text>
+<path d="M45 145 V487" fill="none" stroke="#8cf7c7" stroke-width="4" stroke-linecap="round"/>
+<path d="M45 202 H410 Q444 202 444 168 V155 Q444 145 458 145 H472" fill="none" stroke="#ffbc98" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+<path d="M410 202 Q444 202 444 236 V249 Q444 259 458 259 H472" fill="none" stroke="#ffbc98" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+<path d="M45 316 H410 Q444 316 444 350 V363 Q444 373 458 373 H472" fill="none" stroke="#ffbc98" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+<path d="M45 487 V526 Q45 544 64 544 H410 Q444 544 444 510 V497 Q444 487 458 487 H472" fill="none" stroke="#ffbc98" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8"/>
+<circle cx="45" cy="145" r="9" stroke="#8cf7c7" stroke-width="4" fill="#0c242e"/>
+<text x="73" y="153" font-size="27" fill="#f2fcfa" font-weight="700" text-anchor="start">Window tiling</text>
+<text x="73" y="184" font-size="21" fill="#b0cdcf" font-weight="500" text-anchor="start">256 queries per tile</text>
+<circle cx="472" cy="145" r="6" stroke="#ffbc98" stroke-width="4" fill="#0c242e"/>
+<text x="497" y="153" font-size="24" fill="#ffbc98" font-weight="650" text-anchor="start">Batched windows</text>
+<text x="497" y="184" font-size="21" fill="#b0cdcf" font-weight="500" text-anchor="start">Cheaper masks, 0/25 faster</text>
+<circle cx="45" cy="259" r="9" stroke="#8cf7c7" stroke-width="4" fill="#0c242e"/>
+<text x="73" y="267" font-size="27" fill="#f2fcfa" font-weight="700" text-anchor="start">Shared masks</text>
+<text x="73" y="298" font-size="21" fill="#b0cdcf" font-weight="500" text-anchor="start">One mask across local layers</text>
+<circle cx="472" cy="259" r="6" stroke="#ffbc98" stroke-width="4" fill="#0c242e"/>
+<text x="497" y="267" font-size="24" fill="#ffbc98" font-weight="650" text-anchor="start">Mask templates</text>
+<text x="497" y="298" font-size="21" fill="#b0cdcf" font-weight="500" text-anchor="start">Mean fell, but p95 rose 4.21%</text>
+<circle cx="45" cy="373" r="9" stroke="#8cf7c7" stroke-width="4" fill="#0c242e"/>
+<text x="73" y="381" font-size="27" fill="#f2fcfa" font-weight="700" text-anchor="start">Pepperpot 1</text>
+<text x="73" y="412" font-size="21" fill="#b0cdcf" font-weight="500" text-anchor="start">Reuse inputs with 2D oneDNN</text>
+<circle cx="472" cy="373" r="6" stroke="#ffbc98" stroke-width="4" fill="#0c242e"/>
+<text x="497" y="381" font-size="24" fill="#ffbc98" font-weight="650" text-anchor="start">Early input reuse</text>
+<text x="497" y="412" font-size="21" fill="#b0cdcf" font-weight="500" text-anchor="start">24/25 faster, p95 up 23 ms</text>
+<circle cx="45" cy="487" r="9" stroke="#8cf7c7" stroke-width="4" fill="#8cf7c7"/>
+<text x="73" y="495" font-size="27" fill="#8cf7c7" font-weight="700" text-anchor="start">Pepperpot 2</text>
+<text x="73" y="526" font-size="21" fill="#b0cdcf" font-weight="500" text-anchor="start">2D input to 13 short convolutions</text>
+<circle cx="472" cy="487" r="6" stroke="#ffbc98" stroke-width="4" fill="#0c242e"/>
+<text x="497" y="495" font-size="24" fill="#ffbc98" font-weight="650" text-anchor="start">Pepperpot 3 · square projections</text>
+<text x="497" y="526" font-size="21" fill="#b0cdcf" font-weight="500" text-anchor="start">Only 6/25 faster, p95 up 174 ms</text>
+</g>
+</svg>

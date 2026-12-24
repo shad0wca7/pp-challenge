@@ -1,0 +1,7 @@
+build,stage,input_tokens_per_s,mean_ms,p95_ms
+Original,baseline,1177.78,3126.62,4733.74
+Window tiling,lab,1412.00,2608.00,3886.02
+Shared masks,release,1514.08,2432.16,3597.41
+Pepperpot 1,release,1689.69,2179.39,3413.54
+Pepperpot 2,release,1805.90,2039.13,3006.31
+Pepperpot 3,rejected,1771.11,2079.19,3180.36
